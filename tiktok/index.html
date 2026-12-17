@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Returning to mediapost…</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Returning to mediapost…</h1>
+<p id="msg">Sending your TikTok sign-in back to the mediapost app on this computer.</p>
+<script>
+  // Hands the sign-in code to the mediapost app running on this computer (it never leaves your machine otherwise).
+  var q = location.search;
+  if (q.indexOf('code=') > -1 || q.indexOf('error=') > -1) location.replace('http://localhost:4310/oauth/tiktok/callback' + q);
+  else document.getElementById('msg').textContent = 'No sign-in code found. Start again from mediapost (Accounts → TikTok → Connect).';
+</script>
+</body></html>
